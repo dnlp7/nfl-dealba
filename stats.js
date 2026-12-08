@@ -129,9 +129,10 @@
       projPf: field('projPf'),
       projPa: field('projPa'),
       dif: function (m, wk) { var g = game[m][wk]; return g ? g.pf - g.pa : null; },
-      pfVsPr: function (m, wk) { var g = game[m][wk]; return g ? g.pf - g.projPf : null; },
-      paVsPr: function (m, wk) { var g = game[m][wk]; return g ? g.pa - g.projPa : null; },
-      prDif: function (m, wk) { var g = game[m][wk]; return g ? g.projPf - g.projPa : null; },
+      // A finished game can briefly lack its projection (ESPN call failed; the next update fills it): no value then.
+      pfVsPr: function (m, wk) { var g = game[m][wk]; return g && isNum(g.projPf) ? g.pf - g.projPf : null; },
+      paVsPr: function (m, wk) { var g = game[m][wk]; return g && isNum(g.projPa) ? g.pa - g.projPa : null; },
+      prDif: function (m, wk) { var g = game[m][wk]; return g && isNum(g.projPf) && isNum(g.projPa) ? g.projPf - g.projPa : null; },
       result: function (m, wk) { var g = game[m][wk]; return g ? g.result : null; }
     };
 
