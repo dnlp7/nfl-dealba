@@ -971,3 +971,12 @@ body.nav-stuck .nav-mini { opacity: 1; pointer-events: auto; }
 .wp-pct { font: 700 0.75rem var(--font-heading); color: var(--muted); font-variant-numeric: tabular-nums; }
 .wp-pct.fav { color: #fff; }
 .res-X { background: #3a0d16; color: #ff4d63; } /* eliminated from the playoffs (Stage 8) */
+/* Resultados Highlights lists (Stage 8): sized like the stats cards above */
+.wn-list { row-gap: 1.1rem; }
+.wn-list .team-name { font-size: 1.3rem; } .wn-list .team-mgr { font-size: 0.92rem; }
+.wn-list .avatar { width: 2.8rem; height: 2.8rem; } .wn-list .team-cell.has-photo { gap: 0.8rem; }
+.wn-list .res { width: 1.6rem; height: 1.6rem; font-size: 0.85rem; }
+.wn-recs { column-gap: 1.5rem; } .wn-val { font-size: 1.9rem; }
+.wn-recs .hl-badge { font-size: 0.78rem; padding: 0.25rem 0.6rem; }
+@media (max-width: 640px) { .wn-list .team-name { font-size: 1.1rem; } .wn-list .avatar { width: 2.3rem; height: 2.3rem; } .wn-val { font-size: 1.5rem; }
+  .wn-recs .hl-badge { margin-left: 3.1rem; } }

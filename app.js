@@ -902,9 +902,12 @@
       st.seasons[y].games.forEach(function (g) { if (g.type === 'REG' && g.status === 'FINAL' && isNum(g.pf)) all.push(g); });
     });
     var before = function (g) { return g.season < year || (g.season === year && g.week < week); };
-    clinchedInWeek(year, week).forEach(function (id) {
-      var g = st.seasons[year].games.filter(function (x) { return x.managerId === id; })[0];
-      out.push({ kind: 'clinch', row: g });
+    var po = playoffNewsInWeek(year, week);
+    [['clinch', po.clinched], ['elim', po.eliminated]].forEach(function (k) {
+      k[1].forEach(function (id) {
+        var g = st.seasons[year].games.filter(function (x) { return x.managerId === id; })[0];
+        out.push({ kind: k[0], row: g });
+      });
     });
     var bests = [];
     st.seasons[year].games.filter(function (g) { return g.week === week && g.type === 'REG' && g.status === 'FINAL' && isNum(g.pf); }).forEach(function (g) {
@@ -919,22 +922,26 @@
     bests.sort(function (x, y) { return (x.kind === y.kind ? 0 : x.kind === 'career' ? -1 : 1) || y.row.pf - x.row.pf; });
     return out.concat(bests);
   }
-  function clinchedInWeek(year, week) {
+  // Teams that clinched a playoff spot / were eliminated with that week's results (Stage 8).
+  function playoffNewsInWeek(year, week) {
     var games = st.seasons[year].games, spots = computed(year).playoffSpots;
-    function asOf(w) {
-      return S.computeClinched(games.map(function (g) { return g.week > w && g.status === 'FINAL' ? Object.assign({}, g, { status: 'SCHEDULED', result: null }) : g; }), year, { playoffSpots: spots });
-    }
-    var now = asOf(week), prev = asOf(week - 1);
-    return Object.keys(now).filter(function (id) { return !prev[id]; });
+    function cut(w) { return games.map(function (g) { return g.week > w && g.status === 'FINAL' ? Object.assign({}, g, { status: 'SCHEDULED', result: null }) : g; }); }
+    var now = cut(week), prev = cut(week - 1), o = { playoffSpots: spots };
+    var cN = S.computeClinched(now, year, o), cP = S.computeClinched(prev, year, o);
+    var eN = S.computeEliminated(now, year, o), eP = S.computeEliminated(prev, year, o);
+    return { clinched: Object.keys(cN).filter(function (id) { return !cP[id]; }), eliminated: Object.keys(eN).filter(function (id) { return !eP[id]; }) };
   }
   // More Highlights subsections after Equipos / Partidos: who clinched, then personal records.
+  // More Highlights subsections after Equipos / Partidos (Stage 8): who clinched, who was eliminated, then personal records.
   function milestonesHtml(list) {
     if (!list.length) return '';
-    var cl = list.filter(function (h) { return h.kind === 'clinch'; }), pr = list.filter(function (h) { return h.kind !== 'clinch'; });
+    var of = function (k) { return list.filter(function (h) { return h.kind === k; }); };
+    var pr = list.filter(function (h) { return h.kind === 'career' || h.kind === 'season'; });
     var block = function (title, cls, items) { return items.length ? '<div class="hl-group"><h5 class="hl-head">' + title + '</h5><ul class="wn-list ' + cls + '">' + items.join('') + '</ul></div>' : ''; };
-    return block('Clasificados a playoffs', 'wn-clinch', cl.map(function (h) { return '<li>' + teamCell(h.row) + '</li>'; })) +
+    return block('Clasificados a playoffs', 'wn-clinch', of('clinch').map(function (h) { return '<li>' + teamCell(h.row, { tag: ' <span class="res res-C">C</span>' }) + '</li>'; })) +
+      block('Eliminados de playoffs', 'wn-clinch', of('elim').map(function (h) { return '<li>' + teamCell(h.row, { tag: ' <span class="res res-X">X</span>' }) + '</li>'; })) +
       block('Récords personales', 'wn-recs', pr.map(function (h) {
-        return '<li>' + teamCell(h.row) + '<span class="wn-val">' + pts(h.row.pf) + '</span>' +
+        return '<li>' + teamCell(h.row) + '<span class="wn-val">' + decSpan(pts(h.row.pf)) + '</span>' +
           '<span class="hl-badge ' + (h.kind === 'career' ? 'rec-league' : 'rec-season') + '">' + (h.kind === 'career' ? 'Mejor histórico' : 'Mejor de la temporada') + '</span></li>';
       }));
   }
