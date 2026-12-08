@@ -970,3 +970,4 @@ body.nav-stuck .nav-mini { opacity: 1; pointer-events: auto; }
 .wp-bar.fav span { background: #3fa39e; }
 .wp-pct { font: 700 0.75rem var(--font-heading); color: var(--muted); font-variant-numeric: tabular-nums; }
 .wp-pct.fav { color: #fff; }
+.res-X { background: #3a0d16; color: #ff4d63; } /* eliminated from the playoffs (Stage 8) */

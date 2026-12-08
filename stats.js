@@ -1071,6 +1071,77 @@
     return out;
   }
 
+
+  // Eliminated from the playoffs (Stage 8, "X" badge). Exact over the real remaining schedule: team t is
+  // eliminated when, even winning every remaining game, every possible outcome of the other games leaves
+  // `spots` teams with MORE wins than t. Equal wins never eliminate (PF decides and is still open).
+  // t survives if some set K of (spots - 1) other teams can be let through while every other team R stays
+  // at or below t's maximum: games t plays go to t, games between K and R go to K, and the games among R
+  // teams must be split within each R team's room (an assignment problem, solved with augmenting paths).
+  function computeEliminated(games, season, opts) {
+    opts = opts || {};
+    var spots = opts.playoffSpots || DEFAULT_PLAYOFF_SPOTS;
+    var reg = games.filter(function (g) { return g.season === season && g.type === 'REG'; });
+    var ids = [], wins = {}, pf = {};
+    reg.forEach(function (g) {
+      if (!(g.managerId in wins)) { ids.push(g.managerId); wins[g.managerId] = 0; pf[g.managerId] = 0; }
+      if (g.status === 'FINAL') { if (g.result === 'W') wins[g.managerId]++; pf[g.managerId] += g.pf || 0; }
+    });
+    var out = {};
+    if (ids.length <= spots) return out;
+    var left = reg.filter(function (g) { return g.status !== 'FINAL' && g.managerId < g.oppManagerId; })
+      .map(function (g) { return [g.managerId, g.oppManagerId]; });
+    if (!left.length) {
+      ids.slice().sort(function (a, b) { return wins[b] - wins[a] || pf[b] - pf[a]; })
+        .slice(spots).forEach(function (id) { out[id] = true; });
+      return out;
+    }
+    function groups(list, k, start, cur, res) {
+      if (cur.length === k) { res.push(cur.slice()); return res; }
+      for (var i = start; i < list.length; i++) { cur.push(list[i]); groups(list, k, i + 1, cur, res); cur.pop(); }
+      return res;
+    }
+    // can every game in `gs` get a winner without any team going over its room `cap`?
+    function canSplit(gs, cap) {
+      var load = {}, owner = [];
+      function aug(i, seen) {
+        for (var j = 0; j < 2; j++) {
+          var e = gs[i][j];
+          if (seen[e]) continue;
+          seen[e] = true;
+          if ((load[e] || 0) < cap[e]) { owner[i] = e; load[e] = (load[e] || 0) + 1; return true; }
+          for (var k = 0; k < gs.length; k++) {
+            if (owner[k] === e && k !== i) {
+              var o = gs[k][0] === e ? gs[k][1] : gs[k][0];
+              if (seen[o]) continue;
+              load[e]--; owner[k] = null;
+              if (aug(k, seen)) { owner[i] = e; load[e]++; return true; }
+              owner[k] = e; load[e]++;
+            }
+          }
+        }
+        return false;
+      }
+      for (var i = 0; i < gs.length; i++) if (!aug(i, {})) return false;
+      return true;
+    }
+    ids.forEach(function (t) {
+      var max = wins[t] + left.filter(function (m) { return m[0] === t || m[1] === t; }).length;
+      var others = ids.filter(function (id) { return id !== t; });
+      var alive = groups(others, Math.min(spots - 1, others.length), 0, [], []).some(function (K) {
+        var inK = {}, cap = {};
+        K.forEach(function (id) { inK[id] = true; });
+        var R = others.filter(function (id) { return !inK[id]; });
+        if (R.some(function (id) { cap[id] = max - wins[id]; return cap[id] < 0; })) return false;
+        var gs = left.filter(function (m) { return m[0] !== t && m[1] !== t && !inK[m[0]] && !inK[m[1]]; });
+        var room = R.reduce(function (a, id) { return a + cap[id]; }, 0);
+        return gs.length <= room && canSplit(gs, cap);
+      });
+      if (!alive) out[t] = true;
+    });
+    return out;
+  }
+
   return {
     VERSION: VERSION,
     seasonsIn: seasonsIn,
@@ -1085,6 +1156,7 @@
     computeManagerLists: computeManagerLists,
     computeAllTime: computeAllTime,
     computeClinched: computeClinched,
+    computeEliminated: computeEliminated,
     isPlayed: isPlayed,
     isScored: isScored,
     _helpers: { rankDesc: rankDesc, rankAsc: rankAsc, median: median, rankRows: rankRows }

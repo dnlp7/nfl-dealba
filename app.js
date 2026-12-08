@@ -628,17 +628,23 @@
       (sub ? '<div class="box-head-sub">' + esc(sub) + '</div>' : '') + '</div>';
   }
 
+  // Playoff badge next to a team name (Stage 8): C = clinched a spot, X = eliminated.
+  function poTag(clinch, elim, id) {
+    return clinch[id] ? ' <span class="res res-C" title="Clasificado a playoffs">C</span>'
+      : elim[id] ? ' <span class="res res-X" title="Eliminado de playoffs">X</span>' : '';
+  }
   function miniStandings(rows, C, year) {
     var rR = rangeOf(rows.map(function (r) { return r.R; }));
     // G-P colored by win %: green above .500, grey at .500, red below (Stage 8)
     var winPct = function (r) { var n = r.W + r.L + (r.T || 0); return n ? (r.W + (r.T || 0) / 2) / n : null; };
     var rPct = rangeOf(rows.map(winPct));
     var clinch = S.computeClinched(st.seasons[year].games, year, { playoffSpots: C.playoffSpots });
+    var elim = S.computeEliminated(st.seasons[year].games, year, { playoffSpots: C.playoffSpots });
     var rPF = rangeOf(rows.map(function (r) { return r.PF; }));
     return '<table class="data-table mini-table"><thead><tr><th></th><th class="left">Equipo</th><th>G-P</th><th>PF</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
         var cut = i === C.playoffSpots - 1 ? ' class="po-cut"' : '';
-        var tag = clinch[r.managerId] ? ' <span class="res res-C" title="Clasificado a playoffs">C</span>' : '';
+        var tag = poTag(clinch, elim, r.managerId);
         return '<tr' + cut + '><td class="rk" style="' + bg(r.R, SC.rank, rR) + '">' + r.R + '</td><td class="left team-td">' + teamCell(r, { tag: tag }) + '</td>' +
           '<td class="key-val" style="' + bg(winPct(r), SC.recB, rPct) + '">' + r.W + '-' + r.L + (r.T ? '-' + r.T : '') + '</td><td style="' + bg(r.PF, SC.pos, rPF) + '">' + pts(r.PF) + '</td></tr>';
       }).join('') + '</tbody></table>';
@@ -655,6 +661,7 @@
     var std = sorted(T.STD.rows);
     var anyTies = std.some(function (r) { return r.T; });
     var clinch = S.computeClinched(st.seasons[year].games, year, { playoffSpots: C.playoffSpots });
+    var elim = S.computeEliminated(st.seasons[year].games, year, { playoffSpots: C.playoffSpots });
 
     var head = '<tr><th>Pos</th><th class="left">Equipo</th><th>' + (anyTies ? 'G-P-E' : 'G-P') + '</th>' +
       '<th>PF</th><th>PC</th><th>DIF</th><th title="Triunfos globales: contra todos los equipos cada semana">TG</th>' +
@@ -676,7 +683,7 @@
       var cut = i === C.playoffSpots - 1 ? ' class="po-cut"' : '';
       return '<tr' + cut + '>' +
         '<td class="rk" style="' + bg(r.R, SC.rank, rR) + '">' + r.R + '</td>' +
-        '<td class="left team-td">' + teamCell(r, { tag: clinch[r.managerId] ? ' <span class="res res-C" title="Clasificado a playoffs">C</span>' : '' }) + '</td>' +
+        '<td class="left team-td">' + teamCell(r, { tag: poTag(clinch, elim, r.managerId) }) + '</td>' +
         '<td class="std-rec key-val" style="' + bg(recPct(r), SC.recB, rRec) + '">' + r.W + '-' + r.L + (anyTies ? '-' + r.T : '') + '</td>' +
         '<td style="' + bg(r.PF, SC.pos, rPF) + '">' + pts(r.PF) + '</td>' +
         '<td style="' + bg(p, SC.neg, rPA) + '">' + pts(p) + '</td>' +
