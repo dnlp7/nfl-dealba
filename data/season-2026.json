@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2026,
-  "exportedAt": "2026-12-15T20:04:39.406Z",
+  "exportedAt": "2026-12-16T03:04:37.463Z",
   "config": {"regWeeks":15,"playoffTeams":4,"currentWeek":15},
   "teams": [
     {"teamId":1,"team":"Los Broncos","abbrev":"TM1","managerId":"M01","manager":"Daniel"},
@@ -156,13 +156,13 @@
     {"season":2026,"week":14,"type":"REG","status":"FINAL","teamId":8,"managerId":"M12","team":"Itty Bitty TD Committee","oppId":9,"oppManagerId":"M11","opp":"Chg's","pf":103.08,"pa":110.6,"projPf":110.36,"projPa":121.86,"result":"L","matchupId":67},
     {"season":2026,"week":14,"type":"REG","status":"FINAL","teamId":9,"managerId":"M11","team":"Chg's","oppId":8,"oppManagerId":"M12","opp":"Itty Bitty TD Committee","pf":110.6,"pa":103.08,"projPf":121.86,"projPa":110.36,"result":"W","matchupId":67},
     {"season":2026,"week":14,"type":"REG","status":"FINAL","teamId":10,"managerId":"M07","team":"SCLSU Mud Dogs","oppId":7,"oppManagerId":"M06","opp":"Los Borbotones","pf":120.84,"pa":138.98,"projPf":113.45,"projPa":121.29,"result":"L","matchupId":70},
-    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":7,"oppManagerId":"M06","opp":"Los Borbotones","pf":null,"pa":null,"projPf":118.28,"projPa":132.08,"result":null,"matchupId":74},
+    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":7,"oppManagerId":"M06","opp":"Los Borbotones","pf":null,"pa":null,"projPf":134.15,"projPa":132.08,"result":null,"matchupId":74},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":2,"managerId":"M04","team":"Oscar","oppId":10,"oppManagerId":"M07","opp":"SCLSU Mud Dogs","pf":null,"pa":null,"projPf":127,"projPa":98.99,"result":null,"matchupId":75},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":3,"managerId":"M08","team":"Burros Blancos del Poli","oppId":8,"oppManagerId":"M12","opp":"Itty Bitty TD Committee","pf":null,"pa":null,"projPf":121.16,"projPa":117.16,"result":null,"matchupId":73},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":119.34,"projPa":125.17,"result":null,"matchupId":72},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":5,"managerId":"M02","team":"Rickys Trickys","oppId":9,"oppManagerId":"M11","opp":"Chg's","pf":null,"pa":null,"projPf":114.74,"projPa":127.54,"result":null,"matchupId":71},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":null,"pa":null,"projPf":125.17,"projPa":119.34,"result":null,"matchupId":72},
-    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":7,"managerId":"M06","team":"Los Borbotones","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":132.08,"projPa":118.28,"result":null,"matchupId":74},
+    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":7,"managerId":"M06","team":"Los Borbotones","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":132.08,"projPa":134.15,"result":null,"matchupId":74},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":8,"managerId":"M12","team":"Itty Bitty TD Committee","oppId":3,"oppManagerId":"M08","opp":"Burros Blancos del Poli","pf":null,"pa":null,"projPf":117.16,"projPa":121.16,"result":null,"matchupId":73},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":9,"managerId":"M11","team":"Chg's","oppId":5,"oppManagerId":"M02","opp":"Rickys Trickys","pf":null,"pa":null,"projPf":127.54,"projPa":114.74,"result":null,"matchupId":71},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":10,"managerId":"M07","team":"SCLSU Mud Dogs","oppId":2,"oppManagerId":"M04","opp":"Oscar","pf":null,"pa":null,"projPf":98.99,"projPa":127,"result":null,"matchupId":75}
