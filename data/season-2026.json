@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2026,
-  "exportedAt": "2026-12-20T02:04:43.257Z",
+  "exportedAt": "2026-12-20T05:04:34.764Z",
   "config": {"regWeeks":15,"playoffTeams":4,"currentWeek":15},
   "teams": [
     {"teamId":1,"team":"Los Broncos","abbrev":"TM1","managerId":"M01","manager":"Daniel"},
@@ -159,9 +159,9 @@
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":7,"oppManagerId":"M06","opp":"Los Borbotones","pf":null,"pa":null,"projPf":133.8,"projPa":136.88,"result":null,"matchupId":74},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":2,"managerId":"M04","team":"Oscar","oppId":10,"oppManagerId":"M07","opp":"SCLSU Mud Dogs","pf":null,"pa":null,"projPf":135.18,"projPa":117.97,"result":null,"matchupId":75},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":3,"managerId":"M08","team":"Burros Blancos del Poli","oppId":8,"oppManagerId":"M12","opp":"Itty Bitty TD Committee","pf":null,"pa":null,"projPf":105.14,"projPa":117.81,"result":null,"matchupId":73},
-    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":132.3,"projPa":125.19,"result":null,"matchupId":72},
+    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":141.68,"projPa":125.19,"result":null,"matchupId":72},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":5,"managerId":"M02","team":"Rickys Trickys","oppId":9,"oppManagerId":"M11","opp":"Chg's","pf":null,"pa":null,"projPf":122.49,"projPa":131.79,"result":null,"matchupId":71},
-    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":null,"pa":null,"projPf":125.19,"projPa":132.3,"result":null,"matchupId":72},
+    {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":null,"pa":null,"projPf":125.19,"projPa":141.68,"result":null,"matchupId":72},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":7,"managerId":"M06","team":"Los Borbotones","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":136.88,"projPa":133.8,"result":null,"matchupId":74},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":8,"managerId":"M12","team":"Itty Bitty TD Committee","oppId":3,"oppManagerId":"M08","opp":"Burros Blancos del Poli","pf":null,"pa":null,"projPf":117.81,"projPa":105.14,"result":null,"matchupId":73},
     {"season":2026,"week":15,"type":"REG","status":"LIVE","teamId":9,"managerId":"M11","team":"Chg's","oppId":5,"oppManagerId":"M02","opp":"Rickys Trickys","pf":null,"pa":null,"projPf":131.79,"projPa":122.49,"result":null,"matchupId":71},
