@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2026,
-  "exportedAt": "2026-12-23T15:04:38.953Z",
+  "exportedAt": "2026-12-23T16:04:38.721Z",
   "config": {"regWeeks":15,"playoffTeams":4,"currentWeek":16},
   "teams": [
     {"teamId":1,"team":"Los Broncos","abbrev":"TM1","managerId":"M01","manager":"Daniel"},
@@ -168,7 +168,7 @@
     {"season":2026,"week":15,"type":"REG","status":"FINAL","teamId":10,"managerId":"M07","team":"SCLSU Mud Dogs","oppId":2,"oppManagerId":"M04","opp":"Oscar","pf":124.86,"pa":119.46,"projPf":117.97,"projPa":135.36,"result":"W","matchupId":75},
     {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":2,"oppManagerId":"M04","opp":"Oscar","pf":null,"pa":null,"projPf":139.72,"projPa":127.67,"result":null,"matchupId":77},
     {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":2,"managerId":"M04","team":"Oscar","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":127.67,"projPa":139.72,"result":null,"matchupId":77},
-    {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":138.61,"projPa":119.36,"result":null,"matchupId":76},
-    {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":null,"pa":null,"projPf":119.36,"projPa":138.61,"result":null,"matchupId":76}
+    {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":140.88,"projPa":119.36,"result":null,"matchupId":76},
+    {"season":2026,"week":16,"type":"SF","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":null,"pa":null,"projPf":119.36,"projPa":140.88,"result":null,"matchupId":76}
   ]
 }
