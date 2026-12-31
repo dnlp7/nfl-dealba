@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": 2026,
-  "exportedAt": "2026-12-30T04:04:36.043Z",
+  "exportedAt": "2026-12-31T16:04:38.594Z",
   "config": {"regWeeks":15,"playoffTeams":4,"currentWeek":17},
   "teams": [
     {"teamId":1,"team":"Los Broncos","abbrev":"TM1","managerId":"M01","manager":"Daniel"},
@@ -170,7 +170,7 @@
     {"season":2026,"week":16,"type":"SF","status":"FINAL","teamId":2,"managerId":"M04","team":"Oscar","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":102.9,"pa":107.1,"projPf":132.43,"projPa":139.33,"result":"L","matchupId":77},
     {"season":2026,"week":16,"type":"SF","status":"FINAL","teamId":4,"managerId":"M05","team":"COL","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":91.46,"pa":139.94,"projPf":140.73,"projPa":121.4,"result":"L","matchupId":76},
     {"season":2026,"week":16,"type":"SF","status":"FINAL","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":4,"oppManagerId":"M05","opp":"COL","pf":139.94,"pa":91.46,"projPf":121.4,"projPa":140.73,"result":"W","matchupId":76},
-    {"season":2026,"week":17,"type":"F","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":130.1,"projPa":122.93,"result":null,"matchupId":81},
-    {"season":2026,"week":17,"type":"F","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":122.93,"projPa":130.1,"result":null,"matchupId":81}
+    {"season":2026,"week":17,"type":"F","status":"LIVE","teamId":1,"managerId":"M01","team":"Los Broncos","oppId":6,"oppManagerId":"M03","opp":"JUANPAS","pf":null,"pa":null,"projPf":130.14,"projPa":122.94,"result":null,"matchupId":81},
+    {"season":2026,"week":17,"type":"F","status":"LIVE","teamId":6,"managerId":"M03","team":"JUANPAS","oppId":1,"oppManagerId":"M01","opp":"Los Broncos","pf":null,"pa":null,"projPf":122.94,"projPa":130.14,"result":null,"matchupId":81}
   ]
 }
